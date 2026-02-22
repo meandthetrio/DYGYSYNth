@@ -1,5 +1,15 @@
 # ADSR_V2 – Controls
 
+## Build Quickstart (fresh clone on macOS)
+```sh
+git clone --branch BAKER_START https://github.com/meandthetrio/BAKER.git /tmp/BAKER_friendcheck
+cd /tmp/BAKER_friendcheck
+git submodule update --init --recursive
+make clean && make -j4 all
+```
+
+If you already cloned the repo, run `git submodule update --init --recursive` once before building.
+
 ## Simple (no SHIFT)
 - Pod Button 1: (unused)
 - Pod Button 2: (unused)

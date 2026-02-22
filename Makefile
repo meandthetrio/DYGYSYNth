@@ -30,9 +30,15 @@ CPP_SOURCES += plocks.cpp
 CPP_SOURCES += macros.cpp
 
 # Library Locations
-LIBDAISY_DIR = ../../libDaisy
-DAISYSP_DIR = ../../DaisySP
+LIBDAISY_DIR ?= $(CURDIR)/third_party/libDaisy
+# Uncomment if DaisySP is added as a submodule and used by this project.
+# DAISYSP_DIR ?= $(CURDIR)/third_party/DaisySP
 
 # Core location, and generic Makefile.
 SYSTEM_FILES_DIR = $(LIBDAISY_DIR)/core
 include $(SYSTEM_FILES_DIR)/Makefile
+
+$(LIBDAISY_DIR)/build/libdaisy.a:
+	$(MAKE) -C $(LIBDAISY_DIR)
+
+$(BUILD_DIR)/$(TARGET).elf: $(LIBDAISY_DIR)/build/libdaisy.a
